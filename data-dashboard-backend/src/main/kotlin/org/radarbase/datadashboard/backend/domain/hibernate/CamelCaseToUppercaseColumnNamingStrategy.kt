@@ -22,12 +22,13 @@ import org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
 import org.hibernate.boot.model.naming.Identifier
 import org.hibernate.engine.jdbc.env.spi.JdbcEnvironment
 
+/**
+ * Uppercases column names to match the columns written by the JDBC sink connector.
+ * Table names are left as-is: the sink writes to the lowercase `observation` table.
+ */
 open class CamelCaseToUppercaseColumnNamingStrategy : CamelCaseToUnderscoresNamingStrategy() {
     override fun toPhysicalSchemaName(logicalName: Identifier?, jdbcEnvironment: JdbcEnvironment?): Identifier? =
         adjustName(super.toPhysicalSchemaName(logicalName, jdbcEnvironment))
-
-    override fun toPhysicalTableName(logicalName: Identifier?, jdbcEnvironment: JdbcEnvironment?): Identifier? =
-        adjustName(super.toPhysicalTableName(logicalName, jdbcEnvironment))
 
     override fun toPhysicalColumnName(logicalName: Identifier?, jdbcEnvironment: JdbcEnvironment?): Identifier? =
         adjustName(super.toPhysicalColumnName(logicalName, jdbcEnvironment))
